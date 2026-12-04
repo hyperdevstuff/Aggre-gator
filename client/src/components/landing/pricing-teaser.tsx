@@ -2,7 +2,6 @@ import { Link } from "@tanstack/react-router";
 import { Check, Minus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { LEGAL } from "@/lib/legal";
 
 type Tier = {
   name: string;
@@ -13,7 +12,7 @@ type Tier = {
   features: string[];
   /** Named exclusions — saying what is *not* included is what makes it credible. */
   lacks?: string;
-  cta: { label: string; to: string; variant?: "default" | "outline" };
+  cta?: { label: string; to: string; variant?: "default" | "outline" };
   highlighted?: boolean;
 };
 
@@ -21,14 +20,13 @@ const TIERS: Tier[] = [
   {
     name: "Free",
     price: "$0",
-    summary:
-      "Enough for one person keeping one set of links straight. The limit is how many pages you publish, not how much you keep.",
+    summary: "Save, organize and share your links. No card required.",
     features: [
       "Unlimited bookmarks and collections",
       "Unlimited private collections",
       "Nesting three levels deep",
       "Tags, favorites, archive, search",
-      `${LEGAL.freePublicCollections} published collections`,
+      "Public profiles and collection sharing",
       "Unlimited viewers",
     ],
     lacks: "Password protection and view analytics",
@@ -36,19 +34,16 @@ const TIERS: Tier[] = [
   },
   {
     name: "Pro",
-    price: LEGAL.proPrice,
-    cadence: "/month",
+    price: "Coming later",
     summary:
-      "For the collection other people actually come back to. You are past whether to publish and into who is reading.",
+      "Planned features for people who want more from sharing. Pro is not available to buy yet; pricing and features may change.",
     features: [
       "Everything in Free",
-      "Unlimited published collections",
       "View counts, referrers, top bookmarks",
-      "Passwords, expiry dates, custom slugs",
+      "Passwords and expiry dates",
       "Multi-collection pages",
       "Custom title, logo and color",
     ],
-    cta: { label: "Get Pro", to: "/signup", variant: "default" },
     highlighted: true,
   },
 ];
@@ -69,9 +64,8 @@ export function PricingTeaser() {
             Free isn&apos;t a trial
           </h2>
           <p className="mt-3 text-pretty text-muted-foreground">
-            No card, no countdown, no feature gate. The paid plan removes the
-            publishing limit and adds the numbers: views, referrers, and which
-            links people open.
+            Aggregator is free to use today. Pro is planned and is not available
+            to buy. Published-collection caps are not currently enforced.
           </p>
         </div>
 
@@ -84,7 +78,9 @@ export function PricingTeaser() {
                 tier.highlighted && "shadow-sm ring-1 ring-foreground/15",
               )}
             >
-              <h3 className="text-sm font-medium">{tier.name}</h3>
+              <h3 className="text-sm font-medium">
+                {tier.name}{tier.name === "Pro" ? " · Planned" : ""}
+              </h3>
 
               <p className="mt-3 flex items-baseline gap-1">
                 <span className="text-3xl font-semibold tracking-tight">
@@ -126,14 +122,20 @@ export function PricingTeaser() {
               </ul>
 
               <div className="mt-6">
-                <Button
-                  variant={tier.cta.variant ?? "outline"}
-                  className="w-full"
-                  nativeButton={false}
-                  render={<Link to={tier.cta.to} />}
-                >
-                  {tier.cta.label}
-                </Button>
+                {tier.cta ? (
+                  <Button
+                    variant={tier.cta.variant ?? "outline"}
+                    className="w-full"
+                    nativeButton={false}
+                    render={<Link to={tier.cta.to} />}
+                  >
+                    {tier.cta.label}
+                  </Button>
+                ) : (
+                  <p className="text-center text-sm text-muted-foreground">
+                    Not available to buy
+                  </p>
+                )}
               </div>
             </div>
           ))}
@@ -142,17 +144,14 @@ export function PricingTeaser() {
         <div className="mt-6 flex flex-wrap items-baseline gap-x-6 gap-y-2 border-t border-border/60 pt-6">
           <p className="meta-sm">No card on Free</p>
           <p className="max-w-xl text-xs text-muted-foreground">
-            Free includes unlimited private collections and{" "}
-            {LEGAL.freePublicCollections} published ones. Pro removes the
-            publishing limit and adds analytics and share controls. Billed
-            monthly in USD, cancel any time; see the{" "}
+            No paid subscriptions or checkout are available today. The{" "}
             <Link
               to="/refunds"
               className="font-medium text-foreground underline underline-offset-4 transition-colors hover:text-foreground/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
             >
               refund policy
-            </Link>
-            .
+            </Link>{" "}
+            describes the proposed policy if paid plans launch.
           </p>
         </div>
       </div>

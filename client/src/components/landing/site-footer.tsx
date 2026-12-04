@@ -29,7 +29,7 @@ const COLUMNS = [
     heading: "Product",
     links: [
       { label: "Features", to: "/#features", note: "What it does, and what it doesn't" },
-      { label: "Pricing", to: "/#pricing", note: "Free tier, and what the paid one adds" },
+      { label: "Pricing", to: "/#pricing", note: "Free today, Pro planned" },
       { label: "Explore", to: "/explore", note: "Collections people have published" },
     ],
   },
@@ -48,7 +48,7 @@ const COLUMNS = [
     links: [
       { label: "Terms", to: "/terms", note: "The agreement" },
       { label: "Privacy", to: "/privacy", note: "What we store, and who sees it" },
-      { label: "Refunds", to: "/refunds", note: "14 days, no questions" },
+      { label: "Refunds", to: "/refunds", note: "Proposed policy for future paid plans" },
     ],
   },
 ];

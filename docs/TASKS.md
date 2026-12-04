@@ -176,6 +176,8 @@ Where each section below sits in the roadmap:
 
 ### UI / Design
 
+PR #30 remains a draft: pricing/legal copy correction is implemented and local typecheck/lint/build pass; support mailbox ownership and inbound delivery require owner confirmation before publication. See [verification notes](PR30-REWRITE.md).
+
 | Status | Task |
 |--------|------|
 | ✅ | Shadcn (Base UI port) components, dark mode provider, toasts, responsive sidebar; inset variant enabled, single main landmark and valid mobile trigger; account menu lives in `SidebarFooter` (bottom), dropdown opens upward; logo + wordmark header; all dropdowns use styled `Select`, no native selects |

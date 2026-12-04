@@ -14,7 +14,7 @@ function TermsPage() {
   return (
     <LegalPage
       title="Terms of Service"
-      summary="These terms govern your use of Aggregator. They cover what you may store, what happens when you publish a collection, and how the paid plans are billed."
+      summary="These terms govern your use of Aggregator. They cover what you may store, what happens when you publish a collection, and the status of paid plans."
     >
       <LegalSection id="agreement" title="1. The agreement">
         <p>
@@ -22,11 +22,6 @@ function TermsPage() {
           {LEGAL.operator} (&ldquo;we&rdquo;, &ldquo;us&rdquo;). By creating an
           account or using the service you agree to these terms. If you do not
           agree, do not use the service.
-        </p>
-        <p>
-          Where you buy a paid plan, the transaction is also subject to the
-          terms of our Merchant of Record, Dodo Payments, who acts as the
-          seller of record for that purchase.
         </p>
       </LegalSection>
 
@@ -54,8 +49,7 @@ function TermsPage() {
             everything done through your account.
           </li>
           <li>
-            Give us accurate information. One person, one account: do not share
-            an account to avoid a plan limit.
+            Give us accurate information.
           </li>
           <li>
             Tell us promptly at {LEGAL.supportEmail} if you believe your account
@@ -83,13 +77,14 @@ function TermsPage() {
         </p>
       </LegalSection>
 
-      <LegalSection id="public-collections" title="5. Published collections are public">
+      <LegalSection id="public-collections" title="5. Public listings and share links">
         <p>
-          A collection you publish is readable by anyone with the link, and
-          appears in the public directory unless you choose otherwise. Search
-          engines and link-preview crawlers may index it. Treat publication as
-          permanent disclosure: removing the collection stops future visitors,
-          but cannot recall what someone already copied, archived or indexed.
+          Public collections can appear on your profile and in Explore; unlisted
+          collections are accessible by their link but are not listed there.
+          An active share code gives anyone with the link access to the shared
+          collection and all its descendants, including private descendants,
+          regardless of their visibility settings. Disable the share link to
+          stop access through that code. People may retain copies or previews.
         </p>
         <p>
           Publishing does not transfer ownership, and it does not make us the
@@ -132,67 +127,26 @@ function TermsPage() {
         </p>
       </LegalSection>
 
-      <LegalSection id="plans" title="7. Free and paid plans">
+      <LegalSection id="plans" title="7. Plans and payment">
         <p>
-          The free plan includes unlimited private collections and{" "}
-          {LEGAL.freePublicCollections} published collections. Paid plans
-          include unlimited published collections and the share features
-          described on the{" "}
-          <Link
-            to="/"
-            hash="pricing"
-            className="font-medium text-foreground underline underline-offset-4 transition-colors hover:text-foreground/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
-          >
-            pricing section
-          </Link>
-          . Private collections are not limited on any plan.
+          Pro is not currently available to buy. If paid plans become available,
+          their price, payment and cancellation terms will be provided before
+          purchase. No collection limits are currently enforced by plan.
         </p>
         <p>
-          Limits apply to the account, not to the number of devices or browsers
-          you sign in from. If a plan change lowers a limit, we will not delete
-          anything: you keep the content, and the collections over the limit
-          become private until you are back under it.
-        </p>
-      </LegalSection>
-
-      <LegalSection id="payments" title="8. Payment, renewal and taxes">
-        <p>
-          Paid plans are billed in advance, monthly, at {LEGAL.proPrice} per
-          month unless a different price is shown at checkout. Prices are in US
-          dollars.
-        </p>
-        <p>
-          Dodo Payments is the Merchant of Record for every purchase. Dodo
-          processes your payment, calculates and remits applicable sales tax or
-          VAT, and appears on your statement. We never receive or store your
-          card details &mdash; we receive a customer identifier and the status
-          of your subscription.
-        </p>
-        <p>
-          Subscriptions renew automatically until cancelled. Cancelling stops
-          the next renewal; access continues until the end of the period you
-          have already paid for. If a renewal payment fails we may retry it, and
-          may suspend the paid features until it succeeds. Your content is not
-          deleted if a payment fails.
-        </p>
-      </LegalSection>
-
-      <LegalSection id="refunds" title="9. Cancellation and refunds">
-        <p>
-          You can cancel at any time from the customer portal, or by writing to{" "}
-          {LEGAL.supportEmail}. Refunds are governed by our{" "}
+          See our{" "}
           <Link
             to="/refunds"
-            className="font-medium text-foreground underline underline-offset-4 transition-colors hover:text-foreground/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
+            className="font-medium text-foreground underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
           >
             Refund Policy
-          </Link>
-          , which gives you {LEGAL.refundDays} days from a charge to ask for your
-          money back.
+          </Link>{" "}
+          for the proposed policy if paid plans become available. Contact us at{" "}
+          {LEGAL.supportEmail} with questions.
         </p>
       </LegalSection>
 
-      <LegalSection id="availability" title="10. Availability">
+      <LegalSection id="availability" title="8. Availability">
         <p>
           We aim to keep the service available, but we do not promise
           uninterrupted access. Maintenance, a hosting or database provider
@@ -201,20 +155,16 @@ function TermsPage() {
         </p>
       </LegalSection>
 
-      <LegalSection id="termination" title="11. Suspension and termination">
+      <LegalSection id="termination" title="9. Suspension and termination">
         <p>
           You may stop using the service at any time and ask us to delete your
           account. We may suspend or terminate an account that materially
           breaches these terms, that we are required to act against by law, or
           that exposes the service or other users to harm.
         </p>
-        <p>
-          If we terminate your account for a reason other than your breach, we
-          will refund the unused portion of any prepaid period.
-        </p>
       </LegalSection>
 
-      <LegalSection id="disclaimers" title="12. Disclaimers">
+      <LegalSection id="disclaimers" title="10. Disclaimers">
         <p>
           The service is provided &ldquo;as is&rdquo; and &ldquo;as
           available&rdquo;, without warranties of any kind to the extent
@@ -228,7 +178,7 @@ function TermsPage() {
         </p>
       </LegalSection>
 
-      <LegalSection id="liability" title="13. Limitation of liability">
+      <LegalSection id="liability" title="11. Limitation of liability">
         <p>
           To the extent permitted by law, we are not liable for indirect or
           consequential loss, loss of profit, or loss of data that you did not
@@ -238,7 +188,7 @@ function TermsPage() {
         </p>
       </LegalSection>
 
-      <LegalSection id="law" title="14. Governing law">
+      <LegalSection id="law" title="12. Governing law">
         <p>
           These terms are governed by the laws of {LEGAL.jurisdiction}, and the
           courts of that jurisdiction have exclusive jurisdiction over any
@@ -247,7 +197,7 @@ function TermsPage() {
         </p>
       </LegalSection>
 
-      <LegalSection id="changes" title="15. Changes to these terms">
+      <LegalSection id="changes" title="13. Changes to these terms">
         <p>
           We may update these terms. If a change materially affects your rights
           or a paid plan, we will tell you by email or in the app before it
