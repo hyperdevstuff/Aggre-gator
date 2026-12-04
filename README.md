@@ -14,6 +14,9 @@ published. See the roadmap for the order and why.
 
 ## Local development
 
+For a Docker-free Codex Cloud checkout with native PostgreSQL 18, see the
+[Cloud setup and preview guide](docs/CODEX-CLOUD.md).
+
 Requirements: [Bun](https://bun.com) 1.3+ and Docker (compose).
 
 Bun monorepo — one `bun install` at the root covers both workspaces.

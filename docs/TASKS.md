@@ -6,6 +6,9 @@
 > Setup/commands: top-level `README.md`.
 > Open work items are also tracked as GitHub issues.
 
+Cloud development setup: native PostgreSQL 18 bootstrap and same-origin preview
+are documented in [CODEX-CLOUD.md](CODEX-CLOUD.md) (issue #34).
+
 ## Legend
 
 - ✅ done & verified working
