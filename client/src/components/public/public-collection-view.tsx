@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Logo } from "@/components/ui/logo";
+import { PublicSaveAction } from "@/components/public/public-save-action";
 
 /**
  * The one rendering of a published collection.
@@ -257,77 +258,82 @@ export function PublicCollectionView({
 
 function PublicBookmarkCard({ bookmark }: { bookmark: PublicBookmark }) {
   return (
-    <a
-      href={bookmark.url}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="group mb-4 block break-inside-avoid overflow-hidden rounded-xl border border-border/60 bg-card transition-all duration-200 hover:border-border hover:shadow-lg"
-    >
-      {bookmark.cover && (
-        <div className="relative aspect-video overflow-hidden bg-muted">
-          <img
-            src={bookmark.cover}
-            alt=""
-            className="size-full object-cover transition-transform duration-300 group-hover:scale-105"
-            loading="lazy"
-          />
-        </div>
-      )}
-
-      <div className="p-4">
-        <div className="flex items-start justify-between gap-2">
-          <h3 className="line-clamp-2 text-sm font-medium leading-snug text-foreground transition-colors group-hover:text-primary">
-            {bookmark.title || bookmark.url}
-          </h3>
-          <ExternalLink
-            className="mt-0.5 size-3.5 shrink-0 text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100"
-            aria-hidden="true"
-          />
-        </div>
-
-        {bookmark.description && (
-          <p className="mt-1.5 line-clamp-2 text-xs text-muted-foreground">
-            {bookmark.description}
-          </p>
-        )}
-
-        {bookmark.domain && (
-          <div className="mt-3 flex items-center gap-1.5 text-xs text-muted-foreground">
+    <article className="mb-4 break-inside-avoid overflow-hidden rounded-xl border border-border/60 bg-card transition-all duration-200 hover:border-border hover:shadow-lg">
+      <a
+        href={bookmark.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="group block focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
+      >
+        {bookmark.cover && (
+          <div className="relative aspect-video overflow-hidden bg-muted">
             <img
-              src={`https://www.google.com/s2/favicons?domain=${bookmark.domain}&sz=16`}
+              src={bookmark.cover}
               alt=""
-              className="size-3.5 rounded-sm"
+              className="size-full object-cover transition-transform duration-300 group-hover:scale-105"
               loading="lazy"
             />
-            <span className="max-w-35 truncate">{bookmark.domain}</span>
           </div>
         )}
 
-        {bookmark.tags && bookmark.tags.length > 0 && (
-          <div className="mt-2.5 flex flex-wrap gap-1">
-            {bookmark.tags.map((tag) => (
-              <span
-                key={tag.id}
-                className={cn(
-                  "inline-flex items-center rounded px-1.5 py-0.5 text-xs font-medium",
-                  tag.color
-                    ? "bg-(--tag-bg) text-(--tag-fg)"
-                    : "bg-secondary text-secondary-foreground",
-                )}
-                style={
-                  {
-                    "--tag-bg": tag.color ? `${tag.color}20` : undefined,
-                    "--tag-fg": tag.color || undefined,
-                  } as CSSProperties
-                }
-              >
-                {tag.name}
-              </span>
-            ))}
+        <div className="p-4">
+          <div className="flex items-start justify-between gap-2">
+            <h3 className="line-clamp-2 text-sm font-medium leading-snug text-foreground transition-colors group-hover:text-primary">
+              {bookmark.title || bookmark.url}
+            </h3>
+            <ExternalLink
+              className="mt-0.5 size-3.5 shrink-0 text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100"
+              aria-hidden="true"
+            />
           </div>
-        )}
+
+          {bookmark.description && (
+            <p className="mt-1.5 line-clamp-2 text-xs text-muted-foreground">
+              {bookmark.description}
+            </p>
+          )}
+
+          {bookmark.domain && (
+            <div className="mt-3 flex items-center gap-1.5 text-xs text-muted-foreground">
+              <img
+                src={`https://www.google.com/s2/favicons?domain=${bookmark.domain}&sz=16`}
+                alt=""
+                className="size-3.5 rounded-sm"
+                loading="lazy"
+              />
+              <span className="max-w-35 truncate">{bookmark.domain}</span>
+            </div>
+          )}
+
+          {bookmark.tags && bookmark.tags.length > 0 && (
+            <div className="mt-2.5 flex flex-wrap gap-1">
+              {bookmark.tags.map((tag) => (
+                <span
+                  key={tag.id}
+                  className={cn(
+                    "inline-flex items-center rounded px-1.5 py-0.5 text-xs font-medium",
+                    tag.color
+                      ? "bg-(--tag-bg) text-(--tag-fg)"
+                      : "bg-secondary text-secondary-foreground",
+                  )}
+                  style={
+                    {
+                      "--tag-bg": tag.color ? `${tag.color}20` : undefined,
+                      "--tag-fg": tag.color || undefined,
+                    } as CSSProperties
+                  }
+                >
+                  {tag.name}
+                </span>
+              ))}
+            </div>
+          )}
+        </div>
+      </a>
+      <div className="px-4 pb-4">
+        <PublicSaveAction url={bookmark.url} title={bookmark.title || bookmark.url} />
       </div>
-    </a>
+    </article>
   );
 }
 
