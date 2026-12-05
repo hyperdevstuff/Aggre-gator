@@ -408,6 +408,7 @@ export const publicRouter = new Elysia({ prefix: "/u" })
 
       const payload = {
         profile: {
+          id: profile.id,
           username: profile.username,
           name: profile.name,
           bio: profile.bio,

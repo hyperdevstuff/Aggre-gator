@@ -4,6 +4,9 @@ import { ArrowLeft, Globe } from "lucide-react";
 import { z } from "zod";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Logo } from "@/components/ui/logo";
+import { ProfileFollow } from "@/components/public/profile-follow";
+import { Button } from "@/components/ui/button";
+import { ApiError } from "@/lib/api-client";
 import { CollectionMosaic } from "@/components/public/collection-mosaic";
 import { Pagination } from "@/components/pagination";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -25,7 +28,7 @@ function PublicProfilePage() {
   const { username } = Route.useParams();
   const { page } = Route.useSearch();
   const navigate = useNavigate();
-  const { data, isLoading, isError } = usePublicProfile(username, {
+  const { data, isLoading, isError, error, refetch } = usePublicProfile(username, {
     page,
     limit: 24,
   });
@@ -48,15 +51,23 @@ function PublicProfilePage() {
   }
 
   if (isError || !data) {
+    const notFound = error instanceof ApiError && error.status === 404;
     return (
-      <div className="flex min-h-svh flex-col items-center justify-center gap-4 bg-background px-6 text-center">
+      <div role="alert" className="flex min-h-svh flex-col items-center justify-center gap-4 bg-background px-6 text-center">
         <div className="flex size-16 items-center justify-center rounded-full bg-muted">
           <Globe className="size-7 text-muted-foreground" />
         </div>
-        <h1 className="text-xl font-semibold">Profile not found</h1>
+        <h1 className="text-xl font-semibold">
+          {notFound ? "Profile not found" : "Could not load profile"}
+        </h1>
         <p className="max-w-sm text-sm text-muted-foreground">
-          Nobody here goes by @{username}. It may have been changed.
+          {notFound ? `Nobody here goes by @${username}. It may have been changed.` : "Please try again."}
         </p>
+        {!notFound && (
+          <Button variant="outline" onClick={() => void refetch()}>
+            Try again
+          </Button>
+        )}
         <Link
           to="/explore"
           className="mt-2 text-sm text-primary underline-offset-4 hover:underline"
@@ -113,6 +124,11 @@ function PublicProfilePage() {
               {profile.stats.publicBookmarks === 1 ? "" : "s"}
             </p>
           </div>
+          <ProfileFollow
+            targetId={profile.id}
+            username={profile.username}
+            page={page}
+          />
         </header>
 
         {collections.data.length === 0 ? (

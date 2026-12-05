@@ -9,6 +9,23 @@
 Cloud development setup: native PostgreSQL 18 bootstrap and same-origin preview
 are documented in [CODEX-CLOUD.md](CODEX-CLOUD.md) (issue #34).
 
+Public curator follow controls (issue #36) completed on 2026-12-05:
+`/u/:username` exposes the stable public `profile.id` for the existing ID-based
+follow/status endpoints, while keeping the public field whitelist and collection
+visibility rules. The profile now supports follow/unfollow, session and request
+retries, self-view suppression, and same-site sign-in return paths. Follow state
+is isolated by viewer and target. Follower lists, feeds, and collection actions
+remain separate work.
+
+Verified with PostgreSQL 18.7: 338 backend tests pass, including the additive
+profile contract and return-path regression tests; typecheck, lint (23 existing
+warnings, no errors), and build pass. Chromium checks against the built,
+same-origin app pass for follow, reload, unfollow, self-view, profile/account
+switching, signed-out return with pagination, pending controls, and accessible
+failure/retry states. Two disposable accounts were created through `/signup`;
+account-switch setup used the auth sign-out API and browser sign-in in a second
+tab. OAuth and a hosted deployment were not exercised.
+
 ## Legend
 
 - ✅ done & verified working

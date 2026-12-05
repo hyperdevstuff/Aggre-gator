@@ -219,6 +219,7 @@ export type PublicCollection = {
 /** `GET /u/:username`. Deliberately excludes email, plan and verification. */
 export type PublicProfile = {
   profile: {
+    id: string;
     username: string;
     name: string;
     bio: string | null;
