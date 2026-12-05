@@ -56,6 +56,10 @@ Per-package scripts also work (`cd app && bun run test`).
 
 ## Dev environment facts
 
+- For a fresh Codex Cloud checkout with native PostgreSQL 18, use
+  [`docs/CODEX-CLOUD.md`](docs/CODEX-CLOUD.md). The Docker instructions below
+  describe the local Compose workflow.
+
 - **Ports are pinned in `.env.local` files, not defaults:** API listens on **3001**
   (`PORT` in `app/.env.local`), Vite on **5180** (`VITE_PORT` in `client/.env.local`).
   `CLIENT_URL` in `app/.env.local` must match the Vite port exactly — CORS and

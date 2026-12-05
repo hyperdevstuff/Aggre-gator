@@ -14,6 +14,7 @@ describe("metadata scraping", () => {
   });
 
   test("falls back to hostname on fetch failure", async () => {
+    setHostResolver(async () => [PUBLIC_IP]);
     spyOn(global, "fetch").mockRejectedValue(new Error("timeout"));
 
     const meta = await scrapeMetadata("https://example.com/page");
@@ -253,6 +254,7 @@ describe("retry classification", () => {
   });
 
   test("marks a timeout retryable", async () => {
+    setHostResolver(async () => [PUBLIC_IP]);
     spyOn(global, "fetch").mockRejectedValue(new Error("timeout"));
 
     const meta = await scrapeMetadata("https://example.com/slow");

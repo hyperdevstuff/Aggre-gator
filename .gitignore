@@ -14,6 +14,9 @@ client/skills-lock.json
 *.log
 logs/
 
+# native PostgreSQL workspace data and credentials
+/.codex-postgres/
+
 # dependencies (never commit)
 node_modules/
 
