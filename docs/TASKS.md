@@ -131,6 +131,7 @@ Where each section below sits in the roadmap:
 | Status | Task |
 |--------|------|
 | ✅ | Bookmark grid (1/2/3 cols) with skeletons, cards, search bar, pagination, URL-driven filters |
+| ✅ | #37: Dashboard cover failures use the no-cover fallback and retry when the URL changes; card actions and selection reveal on keyboard focus and coarse pointers. Loading and populated grids have separate animation identities so cards become visible on first load. |
 | ✅ | #10: Add Bookmark dialog (`bookmark-dialog.tsx` create mode). Dashboard "New" button + empty-state `onCreateFirst` wired; invalidates bookmarks/collections/tags; duplicate URL surfaces the API error |
 | ✅ | #11: Edit bookmark dialog — pre-filled, opened from card menu via `onEditBookmark`, persisted with `useUpdateBookmark` |
 | ✅ | #14: URL-persisted sort control with all 5 options; added missing API `url_asc` support and regression test |

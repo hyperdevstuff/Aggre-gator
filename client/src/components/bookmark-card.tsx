@@ -40,6 +40,37 @@ type BookmarkCardProps = {
   onToggleSelect?: (id: string) => void;
 };
 
+function BookmarkCover({ cover }: { cover: string | null | undefined }) {
+  const [failed, setFailed] = useState(false);
+
+  if (!cover || failed) {
+    return (
+      <div
+        aria-hidden="true"
+        className="flex aspect-video w-full items-center justify-center bg-muted"
+      >
+        <Link2 className="size-8 text-muted-foreground/50" />
+      </div>
+    );
+  }
+
+  return (
+    <>
+      <img
+        src={cover}
+        alt=""
+        loading="lazy"
+        onError={() => setFailed(true)}
+        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-card to-transparent"
+      />
+    </>
+  );
+}
+
 export function BookmarkCard({
   bookmark,
   onEdit,
@@ -84,30 +115,11 @@ export function BookmarkCard({
     >
       {/* Cover Image */}
       <div className="relative aspect-video overflow-hidden">
-        {bookmark.cover ? (
-          <>
-            <img
-              src={bookmark.cover}
-              alt=""
-              loading="lazy"
-              className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-            />
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-card to-transparent"
-            />
-          </>
-        ) : (
-          <div
-            aria-hidden="true"
-            className="flex aspect-video w-full items-center justify-center bg-muted"
-          >
-            <Link2 className="size-8 text-muted-foreground/50" />
-          </div>
-        )}
+        {/* A replacement URL gets a fresh attempt without resetting the card. */}
+        <BookmarkCover key={bookmark.cover} cover={bookmark.cover} />
 
-        {/* Floating actions on hover (Raindrop pattern) */}
-        <div className="absolute right-2 top-2 flex gap-1.5 opacity-0 transition-opacity duration-200 group-hover:opacity-100">
+        {/* Floating actions */}
+        <div className="absolute right-2 top-2 flex gap-1.5 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 [@media(pointer:coarse)]:opacity-100">
           <Button
             size="icon-sm"
             variant="secondary"
@@ -194,7 +206,7 @@ export function BookmarkCard({
 
         {/* Checkbox for bulk select */}
         {onToggleSelect && (
-          <div className="absolute left-2 top-2 rounded-md bg-background/90 p-1 shadow-sm opacity-0 transition-opacity duration-200 group-hover:opacity-100">
+          <div className={`absolute left-2 top-2 rounded-md bg-background/90 p-1 shadow-sm group-hover:opacity-100 group-focus-within:opacity-100 [@media(pointer:coarse)]:opacity-100 ${selected ? "opacity-100" : "opacity-0"}`}>
             <Checkbox
               checked={selected ?? false}
               onCheckedChange={() => onToggleSelect(bookmark.id)}
