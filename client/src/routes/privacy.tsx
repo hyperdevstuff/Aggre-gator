@@ -21,7 +21,7 @@ function PrivacyPage() {
           {LEGAL.operator} is the controller of the personal data described here,
           and can be reached at {LEGAL.supportEmail}. This policy covers the
           service at {LEGAL.siteUrl.replace(/^https?:\/\//, "")}, including
-          accounts, saved content, published collections and paid plans.
+          accounts, saved content and published collections.
         </p>
       </LegalSection>
 
@@ -50,11 +50,8 @@ function PrivacyPage() {
           in the database and is not written to our application logs.
         </p>
         <p>
-          <span className="font-medium text-foreground">Billing data.</span> When
-          you buy a paid plan we store the customer and subscription identifiers
-          issued by Dodo Payments, the plan, the subscription status and the
-          current period end. Card numbers and bank details are entered on Dodo&apos;s
-          checkout and never reach our servers.
+          Pro is not currently available to buy. If payments are introduced,
+          we will explain what billing data is collected before purchase.
         </p>
       </LegalSection>
 
@@ -82,10 +79,6 @@ function PrivacyPage() {
           a cached copy of the app so it loads quickly. Neither is transmitted to
           us.
         </p>
-        <p>
-          Payment is completed on Dodo&apos;s checkout, which sets its own
-          cookies under its own policy.
-        </p>
       </LegalSection>
 
       <LegalSection id="why" title="5. Why we process it">
@@ -93,12 +86,7 @@ function PrivacyPage() {
           <li>
             <span className="font-medium text-foreground">To provide the service</span>{" "}
             &mdash; storing your account and content, rendering your collections,
-            fetching link metadata, and enforcing plan limits.
-          </li>
-          <li>
-            <span className="font-medium text-foreground">To take payment</span>{" "}
-            &mdash; creating a checkout, and applying the plan once the payment
-            provider confirms it.
+            and fetching link metadata.
           </li>
           <li>
             <span className="font-medium text-foreground">To keep it working and safe</span>{" "}
@@ -137,17 +125,8 @@ function PrivacyPage() {
             metadata such as IP address and country.
           </li>
           <li>
-            <span className="font-medium text-foreground">Dodo Payments</span>{" "}
-            &mdash; the Merchant of Record that processes payments, handles tax
-            and stores your billing details.
-          </li>
-          <li>
             <span className="font-medium text-foreground">Google</span> &mdash;
             only if you choose to sign in with Google.
-          </li>
-          <li>
-            <span className="font-medium text-foreground">Our email provider</span>{" "}
-            &mdash; delivers verification, password-reset and billing emails.
           </li>
         </LegalList>
         <p>
@@ -158,26 +137,22 @@ function PrivacyPage() {
 
       <LegalSection id="public" title="7. What other people can see">
         <p>
-          A collection you publish is visible to anyone with the link, along with
-          the display name and username on your profile. Anything you put in a
-          public collection &mdash; a link, a title, a note, a tag &mdash; should
-          be treated as public. Search engines and link-preview crawlers may
-          index it.
+          Public collections can appear on your profile and in Explore. Unlisted
+          collections are accessible by link but are not listed there. An active
+          share code lets anyone with the link view the shared collection and
+          all its descendants, including private descendants, regardless of their
+          visibility. Disable the share link to stop access through that code;
+          people may retain copies or previews.
         </p>
-        <p>
-          Collections you keep private, your email address, and your billing
-          details are not shown to other users. They are stored in the same
-          database as public content but are never served to a visitor without
-          your session.
-        </p>
+        <p>Your email address is not shown on public profiles or share pages.</p>
       </LegalSection>
 
       <LegalSection id="retention" title="8. How long we keep it">
         <p>
           Account data and content are kept while your account exists. Request
-          logs are short-lived operational records. Billing records are kept for
-          as long as tax and accounting law requires, even after an account is
-          closed.
+          logs are short-lived operational records. If paid plans launch, any
+          billing records would be kept for as long as tax and accounting law
+          requires, even after an account is closed.
         </p>
         <p>
           When you ask us to delete your account we remove your accounts, saved
@@ -204,8 +179,7 @@ function PrivacyPage() {
       <LegalSection id="security" title="10. Security">
         <p>
           Traffic is encrypted in transit with HTTPS. Passwords are stored as
-          one-way hashes. Database access is limited to the application, and
-          payment data is held by the Merchant of Record rather than by us. No
+          one-way hashes. Database access is limited to the application. No
           system is perfectly secure: if a breach affects your data we will
           notify you and the relevant authority as the law requires.
         </p>
