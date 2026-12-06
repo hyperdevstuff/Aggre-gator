@@ -16,6 +16,10 @@
     "db:up": "docker compose up -d db",
     "db:migrate": "bun run --cwd app db:migrate",
     "db:migrate:test": "bun run --cwd app db:migrate:test",
-    "check:db": "bun run --cwd app check:db"
+    "check:db": "bun run --cwd app check:db",
+    "test:client": "client/node_modules/.bin/tsc -p tests/tsconfig.json && playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2"
   }
 }

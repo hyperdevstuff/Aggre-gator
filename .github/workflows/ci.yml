@@ -17,6 +17,10 @@ jobs:
       - run: bun run build
       - name: lint
         run: bun run lint
+      - name: frontend browser tests
+        run: |
+          bunx playwright install --with-deps chromium
+          bun run test:client
 
   test:
     runs-on: ubuntu-latest

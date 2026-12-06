@@ -83,6 +83,7 @@ export function BookmarkCard({
   const archiveBookmarks = useBulkArchiveBookmarks();
   const unarchiveBookmarks = useBulkUnarchiveBookmarks();
   const [deleteOpen, setDeleteOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
   // Archived is a property of the bookmark now, not a collection it lives in.
   const isArchived = bookmark.archivedAt != null;
 
@@ -119,7 +120,7 @@ export function BookmarkCard({
         <BookmarkCover key={bookmark.cover} cover={bookmark.cover} />
 
         {/* Floating actions */}
-        <div className="absolute right-2 top-2 flex gap-1.5 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 [@media(pointer:coarse)]:opacity-100">
+        <div className={`absolute right-2 top-2 flex gap-1.5 group-hover:opacity-100 group-focus-within:opacity-100 [@media(any-pointer:coarse)]:opacity-100 ${menuOpen ? "opacity-100" : "opacity-0"}`}>
           <Button
             size="icon-sm"
             variant="secondary"
@@ -141,7 +142,7 @@ export function BookmarkCard({
             )}
           </Button>
 
-          <DropdownMenu>
+          <DropdownMenu open={menuOpen} onOpenChange={setMenuOpen}>
             <DropdownMenuTrigger
               render={
                 <Button
@@ -206,7 +207,7 @@ export function BookmarkCard({
 
         {/* Checkbox for bulk select */}
         {onToggleSelect && (
-          <div className={`absolute left-2 top-2 rounded-md bg-background/90 p-1 shadow-sm group-hover:opacity-100 group-focus-within:opacity-100 [@media(pointer:coarse)]:opacity-100 ${selected ? "opacity-100" : "opacity-0"}`}>
+          <div className={`absolute left-2 top-2 rounded-md bg-background/90 p-1 shadow-sm group-hover:opacity-100 group-focus-within:opacity-100 [@media(any-pointer:coarse)]:opacity-100 ${selected || menuOpen ? "opacity-100" : "opacity-0"}`}>
             <Checkbox
               checked={selected ?? false}
               onCheckedChange={() => onToggleSelect(bookmark.id)}
