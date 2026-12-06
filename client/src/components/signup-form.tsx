@@ -14,6 +14,7 @@ import {
 } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { authClient } from "@/lib/auth-client";
+import { safeRedirect } from "@/lib/safe-redirect";
 
 type SignupFormValues = {
   name: string;
@@ -213,7 +214,7 @@ export function SignupForm({
           </Button>
           <FieldDescription className="text-center">
             Already have an account?{" "}
-            <Link to="/login" className="underline underline-offset-4">
+            <Link to="/login" search={{ redirect: safeRedirect(redirectUrl) }} className="underline underline-offset-4">
               Log in
             </Link>
           </FieldDescription>

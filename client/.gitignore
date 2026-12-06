@@ -27,3 +27,5 @@ dist-ssr
 *.sln
 *.sw?
 .glimpse
+test-results/
+playwright-report/

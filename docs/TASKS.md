@@ -26,6 +26,23 @@ failure/retry states. Two disposable accounts were created through `/signup`;
 account-switch setup used the auth sign-out API and browser sign-in in a second
 tab. OAuth and a hosted deployment were not exercised.
 
+PR #40 review follow-up (2026-12-06): background session/status checks retain
+the focused control and any mutation error, including when a refresh fails.
+Anonymous background checks retain the sign-in link as well. Login and signup
+preserve sanitized profile return paths in both directions. Twelve committed
+Playwright tests cover these sequences, pending actions, account isolation,
+profile failures, and authentication return paths against the production SPA
+with controlled API responses. CI runs them in the `ui` job and saves failure
+traces. Existing PostgreSQL integration tests continue to cover the real API.
+
+Run the UI suite from the repository root after installing browser dependencies:
+
+```bash
+VITE_API_URL= bun run build
+(cd client && bunx playwright install chromium)
+bun run test:ui
+```
+
 ## Legend
 
 - ✅ done & verified working

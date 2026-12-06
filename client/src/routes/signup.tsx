@@ -9,6 +9,7 @@ import { authClient } from "@/lib/auth-client";
 import { z } from "zod";
 import { GalleryVerticalEnd } from "lucide-react";
 import { useAuth } from "@/hooks/use-auth";
+import { safeRedirect } from "@/lib/safe-redirect";
 
 const searchSchema = z.object({
   redirect: z.string().optional(),
@@ -16,10 +17,10 @@ const searchSchema = z.object({
 
 export const Route = createFileRoute("/signup")({
   validateSearch: searchSchema,
-  beforeLoad: async () => {
+  beforeLoad: async ({ search }) => {
     const { data: session } = await authClient.getSession();
     if (session) {
-      throw redirect({ to: "/dashboard" });
+      throw redirect({ href: safeRedirect(search.redirect) });
     }
   },
   component: SignupPage,
@@ -34,7 +35,7 @@ export default function SignupPage() {
   const handleSuccess = () => {
     refetch?.();
     router.invalidate();
-    navigate({ to: redirectTo || "/dashboard" });
+    navigate({ href: safeRedirect(redirectTo) });
   };
 
   return (
@@ -50,7 +51,7 @@ export default function SignupPage() {
         </div>
         <div className="flex flex-1 items-center justify-center">
           <div className="w-full max-w-xs">
-            <SignupForm onSuccess={handleSuccess} redirectUrl={redirectTo} />
+            <SignupForm onSuccess={handleSuccess} redirectUrl={safeRedirect(redirectTo)} />
             {isLoading ? (
               <p className="text-muted-foreground mt-4 text-center text-sm">
                 Checking your session…

@@ -60,6 +60,24 @@ jobs:
       - run: bun run db:migrate:test
       - run: bun run test
 
+  ui:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      - run: bunx playwright install --with-deps chromium
+        working-directory: client
+      - run: bun run build
+        env:
+          VITE_API_URL: ""
+      - run: bun run test:ui
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: ui-test-traces
+          path: client/test-results/
+
   images:
     runs-on: ubuntu-latest
     steps:
