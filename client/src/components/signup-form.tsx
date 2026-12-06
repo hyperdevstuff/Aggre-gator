@@ -14,6 +14,7 @@ import {
 } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { authClient } from "@/lib/auth-client";
+import { safeLoginRedirect } from "@/lib/login-redirect";
 
 type SignupFormValues = {
   name: string;
@@ -40,7 +41,7 @@ export function SignupForm({
         name: values.name,
         email: values.email,
         password: values.password,
-        callbackURL: redirectUrl || "/dashboard",
+        callbackURL: safeLoginRedirect(redirectUrl),
       });
       if (response.error) {
         throw new Error(response.error.message || "Unable to create account");
@@ -213,7 +214,7 @@ export function SignupForm({
           </Button>
           <FieldDescription className="text-center">
             Already have an account?{" "}
-            <Link to="/login" className="underline underline-offset-4">
+            <Link to="/login" search={{ redirect: safeLoginRedirect(redirectUrl) }} className="underline underline-offset-4">
               Log in
             </Link>
           </FieldDescription>
@@ -224,12 +225,7 @@ export function SignupForm({
 }
 
 function getCallbackURL(redirectUrl?: string) {
-  if (typeof window === "undefined") return redirectUrl || "/dashboard";
-  const fallback = new URL("/dashboard", window.location.origin).href;
-  if (!redirectUrl) return fallback;
-  try {
-    return new URL(redirectUrl, window.location.origin).href;
-  } catch {
-    return fallback;
-  }
+  const path = safeLoginRedirect(redirectUrl);
+  if (typeof window === "undefined") return path;
+  return new URL(path, window.location.origin).href;
 }

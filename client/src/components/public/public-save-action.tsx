@@ -185,7 +185,7 @@ function SaveForm({
             <p role="status" className="text-xs text-muted-foreground">
               Could not load collections. You can still save to Unsorted.
             </p>
-            <Button type="button" variant="outline" size="sm" onClick={() => collections.refetch()}>
+            <Button type="button" variant="outline" size="sm" disabled={collections.isFetching} onClick={() => collections.refetch()}>
               Retry loading collections
             </Button>
           </div>

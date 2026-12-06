@@ -16,7 +16,7 @@ export function safeLoginRedirect(value?: string): string {
     if (
       url.origin !== base ||
       url.pathname.startsWith("//") ||
-      /^\/login\/*$/i.test(decodeURI(url.pathname))
+      /^\/(login|signup)\/*$/i.test(decodeURI(url.pathname))
     ) {
       return fallback;
     }
