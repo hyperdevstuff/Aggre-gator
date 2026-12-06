@@ -14,7 +14,7 @@ import {
 } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { authClient } from "@/lib/auth-client";
-import { safeRedirect } from "@/lib/safe-redirect";
+import { safeLoginRedirect } from "@/lib/login-redirect";
 
 type LoginFormValues = {
   email: string;
@@ -176,7 +176,7 @@ export function LoginForm({
           </Button>
           <FieldDescription className="text-center">
             Don&apos;t have an account?{" "}
-            <Link to="/signup" search={{ redirect: safeRedirect(redirectUrl) }} className="underline underline-offset-4">
+            <Link to="/signup" search={{ redirect: safeLoginRedirect(redirectUrl) }} className="underline underline-offset-4">
               Sign up
             </Link>
           </FieldDescription>
@@ -187,12 +187,7 @@ export function LoginForm({
 }
 
 function getCallbackURL(redirectUrl?: string) {
-  if (typeof window === "undefined") return redirectUrl || "/dashboard";
-  const fallback = new URL("/dashboard", window.location.origin).href;
-  if (!redirectUrl) return fallback;
-  try {
-    return new URL(redirectUrl, window.location.origin).href;
-  } catch {
-    return fallback;
-  }
+  const path = safeLoginRedirect(redirectUrl);
+  if (typeof window === "undefined") return path;
+  return new URL(path, window.location.origin).href;
 }

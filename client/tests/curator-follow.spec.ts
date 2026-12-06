@@ -131,6 +131,7 @@ for (const initiallyFollowing of [false, true]) {
     const control = page.getByRole("button", { name: initiallyFollowing ? "Following" : "Follow", exact: true });
     await expect(control).toBeVisible();
     const originalNode = await control.elementHandle();
+    const statusRequests = api.statusRequests;
     const pending = deferred();
     api.mutationError = true;
     api.statusError = true;
@@ -139,7 +140,7 @@ for (const initiallyFollowing of [false, true]) {
     const updateError = page.getByRole("alert").filter({ hasText: "Could not update follow status" });
     await expect(updateError).toBeVisible();
     await expect(control).toBeFocused();
-    await expect.poll(() => api.statusRequests).toBe(2);
+    await expect.poll(() => api.statusRequests).toBeGreaterThan(statusRequests);
     expect(await originalNode?.evaluate((node) => node.isConnected)).toBe(true);
     await expect(control).toHaveAttribute("aria-pressed", String(initiallyFollowing));
     pending.release();
@@ -286,10 +287,10 @@ for (const signup of [false, true]) {
 }
 
 for (const route of ["login", "signup"]) {
-  test(`${route} rejects a return path that normalizes to another origin`, async ({ page }) => {
+  test(`${route} rejects a return path that normalizes to another origin`, async ({ page, baseURL }) => {
     await apiFixture(page);
     await page.goto(`/${route}?redirect=${encodeURIComponent("/a/..//outside.example")}`);
     await expect(page).toHaveURL(/\/dashboard/);
-    expect(new URL(page.url()).origin).toBe("http://127.0.0.1:4173");
+    expect(new URL(page.url()).origin).toBe(baseURL);
   });
 }

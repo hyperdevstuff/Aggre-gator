@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { safeRedirect } from "../../../../client/src/lib/safe-redirect";
+import { safeLoginRedirect as safeRedirect } from "../../../../client/src/lib/login-redirect";
 
 describe("same-site authentication return paths", () => {
   test("preserves a profile path, pagination, and hash", () => {
