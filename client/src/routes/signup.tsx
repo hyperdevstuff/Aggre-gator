@@ -1,7 +1,6 @@
 import {
   createFileRoute,
   redirect,
-  useNavigate,
   useRouter,
 } from "@tanstack/react-router";
 import { SignupForm } from "@/components/signup-form";
@@ -9,6 +8,7 @@ import { authClient } from "@/lib/auth-client";
 import { z } from "zod";
 import { GalleryVerticalEnd } from "lucide-react";
 import { useAuth } from "@/hooks/use-auth";
+import { safeLoginRedirect } from "@/lib/login-redirect";
 
 const searchSchema = z.object({
   redirect: z.string().optional(),
@@ -16,10 +16,10 @@ const searchSchema = z.object({
 
 export const Route = createFileRoute("/signup")({
   validateSearch: searchSchema,
-  beforeLoad: async () => {
+  beforeLoad: async ({ search }) => {
     const { data: session } = await authClient.getSession();
     if (session) {
-      throw redirect({ to: "/dashboard" });
+      throw redirect({ href: safeLoginRedirect(search.redirect) });
     }
   },
   component: SignupPage,
@@ -27,14 +27,13 @@ export const Route = createFileRoute("/signup")({
 
 export default function SignupPage() {
   const { redirect: redirectTo } = Route.useSearch();
-  const navigate = useNavigate();
   const router = useRouter();
   const { refetch, isLoading } = useAuth();
 
-  const handleSuccess = () => {
-    refetch?.();
-    router.invalidate();
-    navigate({ to: redirectTo || "/dashboard" });
+  const handleSuccess = async () => {
+    await refetch();
+    await router.invalidate();
+    await router.navigate({ href: safeLoginRedirect(redirectTo), replace: true });
   };
 
   return (

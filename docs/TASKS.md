@@ -173,7 +173,8 @@ Where each section below sits in the roadmap:
 | ✅ | Basic directory: newest-first (or `sort=top` by subtree count), mosaic cards, full-text `?q=`, tag facets + `?tag=` filter (phase 4) |
 | ✅ | Postgres full-text search replaces `ILIKE` on the public directory and `/search` (phase 4b) — word + prefix matching; mid-word substrings no longer match, which is a deliberate behavior change |
 | 🟡 | Ranking: `new`/`top` today; the real signals (saves, views) are phase-5 tables |
-| ❌ | Save a single link / fork a shared collection; follow a curator; view counts (phase 5) |
+| ✅ | Save one bookmark from a public collection into a reader's collection or Unsorted on both public URL paths (#35). Sign-in and sign-up preserve a validated return URL. Playwright regression tests run in CI |
+| ❌ | Fork a shared collection; follow a curator; view counts (phase 5) |
 | ❌ | `links` table (shared preview + save count) + `normalizeUrl()` — deferred to phase 5, see `docs/decisions/001-links-table.md`. Keep the existing per-user `bookmarks_user_url_unique` as-is until then |
 | ❌ | Moderation + reporting — required once content is public |
 
