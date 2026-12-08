@@ -4,6 +4,9 @@
   "workspaces": {
     "": {
       "name": "aggre-gator",
+      "devDependencies": {
+        "@playwright/test": "^1.65.2",
+      },
     },
     "app": {
       "name": "app",
