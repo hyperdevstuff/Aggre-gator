@@ -56,6 +56,9 @@ Every command below also works from the repo root, and the per-package form work
 | `bun run build` | `tsc -b` + production build — **must pass before committing** |
 | `bun run lint` / `bun run typecheck` | ESLint / `tsc -b` |
 
+Run `bun run test:client` from the root for dashboard browser regressions; see
+[frontend testing](docs/TESTING.md) for browser installation and details.
+
 ### Ports & env
 
 **API 3001 / client 5180**, pinned in the `.env.local` files rather than left to

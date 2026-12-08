@@ -30,6 +30,7 @@ export function BookmarksGrid({
   if (isLoading) {
     return (
       <motion.div
+        key="loading"
         className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
@@ -76,6 +77,7 @@ export function BookmarksGrid({
 
   return (
     <motion.div
+      key="bookmarks"
       className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3"
       variants={{
         hidden: { opacity: 0 },
