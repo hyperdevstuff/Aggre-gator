@@ -9,6 +9,42 @@
 Cloud development setup: native PostgreSQL 18 bootstrap and same-origin preview
 are documented in [CODEX-CLOUD.md](CODEX-CLOUD.md) (issue #34).
 
+Public curator follow controls (issue #36) completed on 2026-12-05:
+`/u/:username` exposes the stable public `profile.id` for the existing ID-based
+follow/status endpoints, while keeping the public field whitelist and collection
+visibility rules. The profile now supports follow/unfollow, session and request
+retries, self-view suppression, and same-site sign-in return paths. Follow state
+is isolated by viewer and target. Follower lists, feeds, and collection actions
+remain separate work.
+
+Verified with PostgreSQL 18.7: 338 backend tests pass, including the additive
+profile contract and return-path regression tests; typecheck, lint (23 existing
+warnings, no errors), and build pass. Chromium checks against the built,
+same-origin app pass for follow, reload, unfollow, self-view, profile/account
+switching, signed-out return with pagination, pending controls, and accessible
+failure/retry states. Two disposable accounts were created through `/signup`;
+account-switch setup used the auth sign-out API and browser sign-in in a second
+tab. OAuth and a hosted deployment were not exercised.
+
+PR #40 review follow-up (2026-12-06): background session/status checks retain
+the focused control and any mutation error, including when a refresh fails.
+Anonymous background checks retain the sign-in link as well. Login and signup
+preserve sanitized profile return paths in both directions. Twelve committed
+Playwright tests cover these sequences, pending actions, account isolation,
+profile failures, and authentication return paths with controlled API responses.
+They share the Playwright runner and same-site auth helper added in PR #39.
+CI runs them in the `verify` job and saves failure traces. PostgreSQL integration
+tests continue to cover the real API; the separate same-origin production smoke
+also exercises signup return with disposable accounts.
+
+Run the UI suite from the repository root after installing browser dependencies:
+
+```bash
+(cd client && bunx playwright install chromium)
+VITE_API_URL=http://localhost:3035 bun run build
+bun run test:ui
+```
+
 ## Legend
 
 - ✅ done & verified working

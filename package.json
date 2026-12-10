@@ -12,6 +12,7 @@
     "build": "bun run --cwd client build",
     "lint": "bun run --filter='*' lint",
     "test": "bun run --cwd app test",
+    "test:ui": "bun run --cwd client test",
     "typecheck": "bun run --filter='*' typecheck",
     "db:up": "docker compose up -d db",
     "db:migrate": "bun run --cwd app db:migrate",

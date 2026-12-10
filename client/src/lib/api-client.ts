@@ -259,6 +259,23 @@ export const shareApi = {
   },
 };
 
+// Follow endpoints use the stable user ID, including for public profiles.
+export const followsApi = {
+  status: (id: string, signal?: AbortSignal) =>
+    fetcher<{ following: boolean }>(
+      `/user/${encodeURIComponent(id)}/follow-status`,
+      { signal },
+    ),
+  follow: (id: string) =>
+    fetcher<{ following: boolean }>(`/user/${encodeURIComponent(id)}/follow`, {
+      method: "POST",
+    }),
+  unfollow: (id: string) =>
+    fetcher<{ following: boolean }>(`/user/${encodeURIComponent(id)}/follow`, {
+      method: "DELETE",
+    }),
+};
+
 // === PUBLIC PROFILES (anonymous) ===
 
 export const publicApi = {
